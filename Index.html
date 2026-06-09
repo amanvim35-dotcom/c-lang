@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 5-Day Student Boot Camp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CSS RESET & VARS */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-dark: #0f172a;
+            --slide-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --python-blue: #38bdf8;
+            --python-yellow: #f59e0b;
+            --accent-green: #10b981;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Space Grotesk', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* VIEWPORT MANIPULATION */
+        .presentation-deck {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            background-color: var(--slide-bg);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* SLIDE MECHANICS */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* TYPOGRAPHY ELEMENTS */
+        h1 { font-size: 64px; color: var(--text-light); line-height: 1.1; font-weight: 700; }
+        h2 { font-size: 44px; color: var(--python-blue); border-left: 6px solid var(--python-yellow); padding-left: 20px; }
+        h3 { font-size: 28px; color: var(--text-light); margin-bottom: 10px; }
+        p { font-size: 20px; color: var(--text-muted); line-height: 1.5; }
+        ul { list-style-position: inside; margin-top: 15px; }
+        li { font-size: 20px; margin-bottom: 12px; color: var(--text-light); }
+        code { font-family: 'JetBrains Mono', monospace; background: #0f172a; padding: 4px 8px; border-radius: 6px; color: var(--python-yellow); font-size: 18px; }
+
+        /* GRID STRATEGIES */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; height: 100%; }
+        .card { background: #334155; padding: 30px; border-radius: 12px; border: 1px solid #475569; }
+        .project-box { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent-green); padding: 25px; border-radius: 12px; margin-top: 20px; }
+        .project-box h4 { color: var(--accent-green); font-size: 22px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* DECK DECORATION */
+        .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 20px; color: var(--text-muted); font-size: 16px; }
+        .counter { background: #0f172a; padding: 4px 12px; border-radius: 20px; font-weight: bold; }
+        
+        /* OVERLAY CONTROLS NOTIFICATION */
+        .controls-tip { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6); padding: 8px 20px; border-radius: 30px; font-size: 14px; color: var(--text-muted); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div class="controls-tip">⌨️ Use Left/Right Arrows or Spacebar to navigate presentation</div>
+
+<div class="presentation-deck">
+
+    <div class="slide active">
+        <div class="grid-2">
+            <div>
+                <h1 style="font-size: 76px;">Python <br><span style="color: var(--python-blue);">Student Boot Camp</span></h1>
+                <p style="margin-top: 20px; font-size: 24px;">A Structured 5-Day Accelerated Curriculum</p>
+            </div>
+            <div style="text-align: center; font-size: 180px; color: var(--python-blue);">
+                <i class="fa-brands fa-python"></i>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Course Architecture Matrix</span>
+            <span class="counter">Slide 1 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>5-Day Path Overview</h2>
+        <div style="display: flex; justify-content: space-between; margin: auto 0; width: 100%; position: relative;">
+            <div style="position: absolute; top: 40px; left: 0; width: 100%; height: 4px; background: #334155; z-index: 1;"></div>
+            <div class="card" style="z-index: 2; width: 18%; text-align: center; padding: 20px 10px;">
+                <b style="color:var(--python-blue); font-size:20px;">DAY 1</b><p style="font-size:16px; margin-top:10px;">Setup & I/O</p>
+            </div>
+            <div class="card" style="z-index: 2; width: 18%; text-align: center; padding: 20px 10px;">
+                <b style="color:var(--python-blue); font-size:20px;">DAY 2</b><p style="font-size:16px; margin-top:10px;">Control Flow</p>
+            </div>
+            <div class="card" style="z-index: 2; width: 18%; text-align: center; padding: 20px 10px;">
+                <b style="color:var(--python-blue); font-size:20px;">DAY 3</b><p style="font-size:16px; margin-top:10px;">Automation Loops</p>
+            </div>
+            <div class="card" style="z-index: 2; width: 18%; text-align: center; padding: 20px 10px;">
+                <b style="color:var(--python-blue); font-size:20px;">DAY 4</b><p style="font-size:16px; margin-top:10px;">Lists & Functions</p>
+            </div>
+            <div class="card" style="z-index: 2; width: 18%; text-align: center; padding: 20px 10px; border-color: var(--python-yellow)">
+                <b style="color:var(--python-yellow); font-size:20px;">DAY 5</b><p style="font-size:16px; margin-top:10px;">Capstone App</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Curriculum Pipeline</span>
+            <span class="counter">Slide 2 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Day 1: Setup, Variables & Input</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Theoretical Focus</h3>
+                <ul>
+                    <li>Installing Python interpreters and configured IDE editors.</li>
+                    <li>Handling memory states with Variables.</li>
+                    <li>Data primitive structures: <code>str</code>, <code>int</code>, and <code>float</code>.</li>
+                    <li>Reading command inputs and using f-strings.</li>
+                </ul>
+            </div>
+            <div class="project-box">
+                <h4>🎯 Hands-on Lab Assignment</h4>
+                <p style="color: var(--text-light);"><strong>Grade & Age Calculator:</strong> Write a script taking custom terminal inputs computing birth-year metrics and outputting clear statistics.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Foundations Phase</span>
+            <span class="counter">Slide 3 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Day 2: Boolean Decisions</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Theoretical Focus</h3>
+                <ul>
+                    <li>Evaluating true conditional pathways via <code>if</code> blocks.</li>
+                    <li>Chaining multi-state checks cleanly using <code>elif</code>.</li>
+                    <li>Implementing fallbacks with <code>else</code> conditions.</li>
+                    <li>Combining variables via logic expressions (<code>and</code>, <code>or</code>).</li>
+                </ul>
+            </div>
+            <div class="project-box">
+                <h4>🎯 Hands-on Lab Assignment</h4>
+                <p style="color: var(--text-light);"><strong>Secure Gatekeeper System:</strong> Construct a password confirmation prompt tracking login access using multi-tier logical tests.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Conditional Execution Logic</span>
+            <span class="counter">Slide 4 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Day 3: Looping & Process Automation</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Theoretical Focus</h3>
+                <ul>
+                    <li>Deploying finite <code>for</code> statements across array sets.</li>
+                    <li>Harnessing the power of the numerical <code>range()</code> feature.</li>
+                    <li>Building long-running code blocks via <code>while</code> statements.</li>
+                    <li>Escaping infinite execution traps safely via <code>break</code> flags.</li>
+                </ul>
+            </div>
+            <div class="project-box">
+                <h4>🎯 Hands-on Lab Assignment</h4>
+                <p style="color: var(--text-light);"><strong>High-Low Number Guessing Game:</strong> Program a system loops that challenge users to isolate a hidden randomized number inside five tries.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Process Loops</span>
+            <span class="counter">Slide 5 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Day 4: Functions & Array Collections</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Theoretical Focus</h3>
+                <ul>
+                    <li>Abstracting redundant lines inside modular <code>def</code> functions.</li>
+                    <li>Passing structured parameter inputs cleanly down runtime paths.</li>
+                    <li>Capturing functional execution metrics using <code>return</code> values.</li>
+                    <li>Using Python <code>Lists</code> to store collections of data.</li>
+                </ul>
+            </div>
+            <div class="project-box">
+                <h4>🎯 Hands-on Lab Assignment</h4>
+                <p style="color: var(--text-light);"><strong>Classroom Attendance Tracker:</strong> Build a terminal menu tool managing classroom student arrays using append and element searches.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Code Modularization Structures</span>
+            <span class="counter">Slide 6 / 7</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2>Day 5: Capstone Application Build</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Theoretical Focus</h3>
+                <ul>
+                    <li>Synthesizing data concepts from throughout the week.</li>
+                    <li>Interpreting traceback messages and fixing syntax blocks.</li>
+                    <li>Formatting application UI loops cleanly within the terminal.</li>
+                </ul>
+            </div>
+            <div class="project-box" style="border-color: var(--python-yellow); background: rgba(245, 158, 11, 0.1);">
+                <h4 style="color: var(--python-yellow)">🏆 Ultimate Capstone Project</h4>
+                <p style="color: var(--text-light);"><strong>Interactive Student Quiz App:</strong> Program a game loop parsing question variables, processing answers, tracking total scores, and delivering graded percentage outputs.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>System Consolidation & Review</span>
+            <span class="counter">Slide 7 / 7</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlideIndex = 0;
+
+    function transitionToSlide(targetIndex) {
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex = (targetIndex + slides.length) % slides.length;
+        slides[currentSlideIndex].classList.add('active');
+    }
+
+    window.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight' || event.key === ' ') {
+            event.preventDefault();
+            transitionToSlide(currentSlideIndex + 1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            transitionToSlide(currentSlideIndex - 1);
+        }
+    });
+
+    // Handle resolution scaling for 16:9 widescreen presentation window
+    function handlePresentationRescale() {
+        const deckElement = document.querySelector('.presentation-deck');
+        const internalWidth = 1280;
+        const internalHeight = 720;
+        
+        const scaleHorizontal = window.innerWidth / internalWidth;
+        const scaleVertical = window.innerHeight / internalHeight;
+        const finalizedScale = Math.min(scaleHorizontal, scaleVertical, 0.95); // Safely clamp factor
+
+        deckElement.style.transform = `scale(${finalizedScale})`;
+    }
+
+    window.addEventListener('resize', handlePresentationRescale);
+    handlePresentationRescale(); // Run initialization
+</script>
+
+</body>
+</html>
